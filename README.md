@@ -17,6 +17,7 @@
 | `og.mjs` | URL を貼ったときのプレビュー画像 `docs/og.png` を作る |
 
 抽選を変えたら `node gen.mjs 3000000` → `node build.mjs` → `index.html` をアーティファクトに出し直す。
+直したら公開先は2つとも更新する: `bash ../site-factory/publish.sh soccer-slot "一言"`(Web版)と、`index.html` を claude.ai 版(同じアーティファクト)に出し直す(片方だけでは反映されない)。
 画面や音だけ変えたら `node build.mjs` だけでよい。`index.html` と `docs/index.html` は直接書き換えない。
 
 ## いまの設定(2026-12-01、300万回の実測)
