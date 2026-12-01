@@ -228,6 +228,9 @@
   .pcard.r2 { border-color: var(--red); box-shadow: 0 0 20px color-mix(in srgb, var(--red) 50%, transparent); }
   .pcard.r3 { border-color: var(--gold); box-shadow: 0 0 28px color-mix(in srgb, var(--gold) 65%, transparent); }
   .pcard.r4 { border-color: transparent; background: linear-gradient(#000, #000) padding-box, var(--rainbow) border-box; box-shadow: 0 0 36px #fff9; }
+  .pcard.r5 { border-width: 5px; border-color: transparent; background: linear-gradient(#000, #000) padding-box, var(--rainbow) border-box; background-size: auto, 300% 100%; animation: slide 1.6s linear infinite; box-shadow: 0 0 30px var(--gold), 0 0 70px #fff9; }
+  .pcard.r5 .rar { color: var(--gold); font-size: 1.9rem; }
+  .pcard canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .pcard::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, transparent 36%, #ffffff5c 48%, transparent 60%); background-size: 250% 100%; animation: shine 2.6s ease-in-out infinite; }
   @keyframes shine { from { background-position: 130% 0; } to { background-position: -70% 0; } }
   .pcard.in { animation: cardIn 0.65s cubic-bezier(0.2, 1.3, 0.4, 1); }
@@ -250,7 +253,7 @@
   .offer:active { transform: translateY(2px); }
 
   @media (prefers-reduced-motion: reduce) {
-    .leds i, .pcard::after, .pcard.in, .banner.gold::before, .cutin .band, .cutin .face, #pkKeeper, .shake, .stampede i { animation: none !important; }
+    .leds i, .pcard::after, .pcard.in, .pcard.r5, .banner.gold::before, .cutin .band, .cutin .face, #pkKeeper, .shake, .stampede i { animation: none !important; }
     .win.spin .strip { animation-duration: 1.2s; }
     .land.in, .banner b, .lamps i.on, .rounds li.is-win, #flash.rb, #flash.wh, .machine.is-zone, .kick.sure, .t5 { animation: none; }
   }
@@ -262,7 +265,7 @@
     <p class="eyebrow">同い年の高校サッカー部員 46,000人</p>
     <h1 class="logo">サッカー人生<small>スロット</small></h1>
     <p class="lead">高卒でJクラブに入れるのは、同い年の約2,700人に1人(公開情報からの目安)。</p>
-    <p class="muted" style="margin:0">小学1年から高校3年まで、12年を1年ずつ蹴って回す。緑以上の目が3つそろうと覚醒。小6と中3の終わりにスカウトが来て、進路を選ぶ。</p>
+    <p class="muted" style="margin:0">小学1年から高校3年まで、12年を1年ずつ蹴って回す。緑以上の目が3つそろうと覚醒。小6と中3の終わりにスカウトの声がかかれば、進路を選べる。</p>
     <p style="margin:0;font-weight:700;color:var(--gold)">音が命のゲームです。音量を上げて、iPhoneはマナーモードを解除してください。</p>
     <div>
       <label class="field-label" for="inName">名前</label>
@@ -285,6 +288,7 @@
         <li>同い年 46,000人: 全国高体連「加盟・登録状況」令和7年度のサッカー登録 137,925人を3学年で割った概数。<a href="https://imasports.jp/high-school-football-and-club-team/" target="_blank" rel="noopener">紹介記事</a>経由で確かめた数字で、男子だけの値かどうかは公式資料と照合できていません。</li>
         <li>高卒でJクラブ 17人: ゲキサカ「<a href="https://web.gekisaka.jp/pickup/detail/?407353-407353-fl=" target="_blank" rel="noopener">[高校・ユース]Jクラブ25年加入内定者一覧</a>」(2月7日時点)から高校所属の選手を数えました。Jクラブユースからの昇格(同じ一覧で50人)は高校の部活ではないので入れていません。</li>
         <li>大学経由 約95人: ゲキサカの<a href="https://web.gekisaka.jp/pickup/detail/?453066-453066-fl" target="_blank" rel="noopener">大卒27年加入内定者一覧</a>から数えた目安。Jユース出身の選手も含むので、高校サッカー部の出身に限ると実際はもっと少なくなります。</li>
+        <li>海外へ渡る 3人: これはゲーム上の設定で、出典のある数字ではありません。</li>
         <li>能力の伸び・大会の勝ち負け・覚醒・スカウト・スタメン争いはゲーム用の作りものです。順位は、同じ抽選を300万回まわした分布の中での位置です。</li>
         <li>実在の選手・学校・クラブは出てきません。記録はこの端末の中だけに残ります。</li>
       </ul>
@@ -656,7 +660,7 @@ function playerSVG(name, pos, rar, num) {
     "M100 120 Q96 72 122 62 Q128 38 152 42 Q180 36 182 62 Q206 74 200 120 Q192 90 150 88 Q108 90 100 120Z",
   ]);
   const kit = { FW: ["#e3243f", "#ffffff"], MF: ["#1f5fe0", "#ffffff"], DF: ["#0f9d58", "#ffffff"], GK: ["#ffcb3d", "#111111"] }[pos];
-  const bg = [["#2b3a33", "#0b1511"], ["#15467f", "#06121f"], ["#7d1626", "#16060a"], ["#8a5d00", "#1c1200"], ["#4a1a86", "#0a0618"]][rar];
+  const bg = [["#2b3a33", "#0b1511"], ["#15467f", "#06121f"], ["#7d1626", "#16060a"], ["#8a5d00", "#1c1200"], ["#4a1a86", "#0a0618"], ["#0b3fae", "#000510"]][rar];
   const bold = rar >= 3;
   let deco = '<polygon points="30,0 78,0 190,340 80,340" fill="#fff" opacity=".07"/><polygon points="270,0 222,0 110,340 220,340" fill="#fff" opacity=".07"/>';
   for (const x of [34, 266]) for (let i = 0; i < 6; i++) deco += `<circle cx="${x + (i % 3 - 1) * 12}" cy="${72 + Math.floor(i / 3) * 12}" r="4.2" fill="#fff" opacity=".9"/>`;
@@ -781,9 +785,10 @@ function stopReel(i, g, tier) {
 }
 // 玉(ボール)が降る
 let rainRaf = 0;
-function rain(ms = 2400) {
+function rainOn(box) { const cv = document.createElement("canvas"); box.append(cv); rain(4500, cv); }
+function rain(ms = 2400, target) {
   if (reduced) return;
-  const cv = $("rain"), r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const cv = target || $("rain"), r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
   cv.width = r.width * dpr; cv.height = r.height * dpr;
   const g = cv.getContext("2d"); g.scale(dpr, dpr);
   const ps = Array.from({ length: 70 }, () => ({ x: Math.random() * r.width, y: -Math.random() * r.height, vx: Math.random() * 2 - 1, vy: 3 + Math.random() * 5, s: 5 + Math.random() * 6, gold: Math.random() < 0.6 }));
@@ -1014,6 +1019,8 @@ async function runCup(cup, rank) {
 }
 
 function pathOf(rank) {
+  if (rank <= 1) return ["世界のトップへ", "Jクラブで1年目から活躍し、欧州の強豪クラブへ。日本代表のエースとしてワールドカップに立つ。同い年の頂点。", true];
+  if (rank <= CORE.ABROAD) return ["海外のサッカー選手", "高卒でJクラブに入り、数年後に海を渡って欧州のクラブへ。同い年で3人だけの道。", true];
   if (rank <= CORE.PRO_HS) return ["プロサッカー選手", "高卒でJクラブに加入が内定。同い年で17人だけの道。", true];
   if (rank <= CORE.PRO_HS + CORE.PRO_UNIV) return ["4年後、プロへ", "強豪大学に進み、4年後にJクラブ加入が内定する。", true];
   if (rank <= 1500) return ["大学サッカーの強豪へ", "推薦で強豪大学へ。プロへの道はまだ細く続いている。", false];
@@ -1025,11 +1032,11 @@ async function showResult() {
   const x = CORE.ovr(life), rank = CORE.rank(TABLE, 11, x), [head, path, pro] = pathOf(rank);
   $("resEyebrow").textContent = `${saved.lives ?? 1}回目の人生`;
   $("resHead").textContent = "進路は…"; $("resRank").textContent = fmt(rank) + "位"; $("resPath").textContent = path;
-  const rar = rank <= CORE.PRO_HS ? 4 : rank <= CORE.PRO_HS + CORE.PRO_UNIV ? 3 : rank <= 1500 ? 2 : rank <= 9000 ? 1 : 0;
+  const rar = rank <= CORE.ABROAD ? 5 : rank <= CORE.PRO_HS ? 4 : rank <= CORE.PRO_HS + CORE.PRO_UNIV ? 3 : rank <= 1500 ? 2 : rank <= 9000 ? 1 : 0;
   const ace = life.role === 3 && life.pos !== "GK" && life.pos !== "DF";
   const num = ace ? 10 : { FW: [9, 11, 18], MF: [8, 7, 6, 14], DF: [4, 5, 3, 2], GK: [1] }[life.pos][playerName.length % { FW: 3, MF: 4, DF: 4, GK: 1 }[life.pos]];
   $("pcard").className = "pcard r" + rar;
-  $("pcard").innerHTML = playerSVG(playerName, life.pos, rar, num) + `<span class="rar">${["N", "R", "SR", "SSR", "LEGEND"][rar]}</span><span class="po num">${Math.round(x)}<small>${life.pos}</small></span><div class="plate"><div class="name">${esc(playerName)}</div><div class="sub">${POS_NAME[life.pos]}・背番号${num}</div></div>`;
+  $("pcard").innerHTML = playerSVG(playerName, life.pos, rar, num) + `<span class="rar">${["N", "R", "SR", "SSR", "LEGEND", "WORLD"][rar]}</span><span class="po num">${Math.round(x)}<small>${life.pos}</small></span><div class="plate"><div class="name">${esc(playerName)}</div><div class="sub">${POS_NAME[life.pos]}・背番号${num}</div></div>`;
   $("resSet").textContent = "設定" + life.setting; $("resType").textContent = TYPE_NAME[life.type];
   $("resJack").textContent = `${life.jackpots}回 / ${life.maxChain}連`;
   $("resCard").className = "card" + (pro ? " pro" : "");
@@ -1043,7 +1050,8 @@ async function showResult() {
   Snd.drumroll(1.3); await wait(1300);
   $("resHead").textContent = head; $("resCard").hidden = false; $("btnAgain").hidden = false;
   if (!reduced) { $("pcard").classList.add("in"); }
-  if (pro) { Snd.jackpot(3); flash("rb"); } else { Snd.reveal(rank <= 9000); if (rar >= 1) { Snd.kyuin(0.1, 0.7); flash("wh"); } }
+  if (rar === 5) { Snd.jackpot(4); flash("rb"); stampede(); rainOn($("pcard")); buzz([80, 40, 80, 40, 300]); }
+  else if (pro) { Snd.jackpot(3); flash("rb"); } else { Snd.reveal(rank <= 9000); if (rar >= 1) { Snd.kyuin(0.1, 0.7); flash("wh"); } }
   life.done = true;
 }
 
@@ -1062,7 +1070,14 @@ $("btnKick").addEventListener("click", kick);
 $("btnCupNext").addEventListener("click", () => {
   Snd.click();
   if (life.year >= CORE.YEARS) return void showResult();
-  if (life.pending) return void showScout();
+  if (life.pending) {
+    if (life.offer > 0) return void showScout();
+    // 声がかからなかったら選ぶものが無いので、そのまま地元へ進む
+    const name = TEAMS[life.year === 6 ? 1 : 2][0];
+    CORE.chooseTeam(life, 0); life.path.push(name); backToPlay();
+    coachSay(`スカウトの声はかからなかった。${name}で力をつけろ。まずは${ROLE_NAMES[life.role]}からだ。`, "talk");
+    return;
+  }
   backToPlay();
 });
 $("btnAgain").addEventListener("click", () => { Snd.click(); life = null; paintTitle(); show("scTitle"); });

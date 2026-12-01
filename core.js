@@ -3,6 +3,7 @@ const CORE = (() => {
   const COHORT = 46000;   // 高校サッカー部の同学年(高体連の登録 137,925人 ÷ 3学年)
   const PRO_HS = 17;      // 高卒でJクラブに入る人数(25年加入の内定者一覧から数えた)
   const PRO_UNIV = 95;    // 大学経由でJクラブに入る人数の目安(Jユース出身を含む)
+  const ABROAD = 3;       // 海外へ渡る人数。これはゲーム上の設定で、出典のある数字ではない
   const YEARS = 12;       // 小1〜高3
 
   // 素質設定1〜6: [出現率, 成長倍率]
@@ -104,5 +105,5 @@ const CORE = (() => {
     return Math.max(1, Math.min(COHORT, Math.round(frac * COHORT)));
   }
 
-  return { COHORT, PRO_HS, PRO_UNIV, YEARS, SETTINGS, TYPES, P, KEYS, newLife, ovr, tierOf, roleOf, chooseTeam, spin, rank };
+  return { COHORT, PRO_HS, PRO_UNIV, ABROAD, YEARS, SETTINGS, TYPES, P, KEYS, newLife, ovr, tierOf, roleOf, chooseTeam, spin, rank };
 })();
