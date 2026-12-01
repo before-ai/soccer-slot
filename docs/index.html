@@ -14,6 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fff' stroke='%23111' stroke-width='2'/%3E%3Cpath d='M16 9l7 5-3 8h-8l-3-8z' fill='%23111'/%3E%3C/svg%3E">
+<script>window.WEB_BUILD = true; // 画像の保存はWeb版だけ(claude.ai 版は保存が止められている)</script>
 <style>html{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px);background:#06120d}body{margin:0}[hidden]{display:none!important}</style>
 <title>サッカー人生スロット</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
@@ -258,6 +259,13 @@
   .pcard .plate .name { font: 900 1.6rem/1.2 var(--body); text-shadow: 0 2px 0 #000, 0 0 8px #000; }
   .pcard .plate .sub { font-size: 0.8rem; font-weight: 700; color: var(--gold); }
 
+  /* ── 結果のシェア ── */
+  .share { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sh { display: grid; place-items: center; min-height: 48px; padding: 0 6px; border-radius: 10px; border: 1px solid var(--chrome); background: var(--cab); color: var(--ink); font: 700 0.86rem/1.2 var(--body); text-decoration: none; text-align: center; }
+  .sh:active { transform: translateY(2px); }
+  .sh.wide { grid-column: 1 / -1; border-color: var(--gold); color: var(--gold); min-height: 52px; font-size: 0.95rem; }
+  .sh:disabled { opacity: 0.5; }
+
   /* ── スカウト(進路えらび) ── */
   .offers { display: grid; gap: 10px; }
   .offer { text-align: left; padding: 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--cab); display: grid; gap: 4px; min-height: 64px; }
@@ -311,6 +319,7 @@
         <li>大学編: 進めるのは高3で1,500位以内(プロを除く約1,430人)。この人数はゲーム上の設定です。そのうち上位95人が大卒でJクラブに入ります。</li>
         <li>海外へ渡る 3人: これはゲーム上の設定で、出典のある数字ではありません。</li>
         <li>能力の伸び・大会の勝ち負け・覚醒・スカウト・スタメン争いはゲーム用の作りものです。順位は、同じ抽選を300万回まわした分布の中での位置です。</li>
+        <li>遊びの流れ(1年ずつ回して同い年の中の順位が出る)は「<a href="https://yakyu-slot.pages.dev/" target="_blank" rel="noopener">野球人生スロット</a>」に着想を得ました。文章・絵・音・抽選はこのサイトで作ったものです。</li>
         <li>実在の選手・学校・クラブは出てきません。記録はこの端末の中だけに残ります。</li>
       </ul>
     </details>
@@ -391,6 +400,12 @@
         <div class="hist" id="resHist"></div>
       </div>
       <ul class="cups" id="resCups"></ul>
+    </div>
+    <div class="share" id="shareRow">
+      <button class="sh wide" id="btnSaveCard" type="button" hidden disabled>カード画像を保存・送る</button>
+      <a class="sh" id="shX" target="_blank" rel="noopener">Xでシェア</a>
+      <a class="sh" id="shLine" target="_blank" rel="noopener">LINEで送る</a>
+      <a class="sh" id="shThreads" target="_blank" rel="noopener">Threads</a>
     </div>
     <button class="go" id="btnAgain" type="button">次の人生へ</button>
   </section>
@@ -792,6 +807,7 @@ function coachSVG(mood) {
   </svg>`;
 }
 
+const KIT = { FW: ["#e3243f", "#ffffff"], MF: ["#1f5fe0", "#ffffff"], DF: ["#0f9d58", "#ffffff"], GK: ["#ffcb3d", "#111111"] }; // ユニフォームの [地色, 差し色]
 // 選手カードの絵。名前から顔つき・髪型が決まる(同じ名前なら同じ顔)
 function playerSVG(name, pos, rar, num) {
   let h = 2166136261;
@@ -805,7 +821,7 @@ function playerSVG(name, pos, rar, num) {
     "M96 138 Q84 50 150 50 Q216 50 204 138 Q204 112 196 104 Q176 114 150 108 Q124 114 104 104 Q96 112 96 138Z",
     "M100 120 Q96 72 122 62 Q128 38 152 42 Q180 36 182 62 Q206 74 200 120 Q192 90 150 88 Q108 90 100 120Z",
   ]);
-  const kit = { FW: ["#e3243f", "#ffffff"], MF: ["#1f5fe0", "#ffffff"], DF: ["#0f9d58", "#ffffff"], GK: ["#ffcb3d", "#111111"] }[pos];
+  const kit = KIT[pos];
   const bg = [["#2b3a33", "#0b1511"], ["#15467f", "#06121f"], ["#7d1626", "#16060a"], ["#8a5d00", "#1c1200"], ["#4a1a86", "#0a0618"], ["#0b3fae", "#000510"]][rar];
   const bold = rar >= 3;
   let deco = '<polygon points="30,0 78,0 190,340 80,340" fill="#fff" opacity=".07"/><polygon points="270,0 222,0 110,340 220,340" fill="#fff" opacity=".07"/>';
@@ -1195,6 +1211,66 @@ async function runCup(cup, rank) {
   $("btnCupNext").textContent = life.year >= endYear() ? "進路を見る" : "次へ"; $("btnCupNext").hidden = false; $("btnCupNext").focus();
 }
 
+// ───────── 結果のシェア ─────────
+const SITE_URL = "https://before-ai.github.io/soccer-slot/";
+let cardBlob = null, shareText = "";
+function setShare(head, rankLine, rarName) {
+  // 名前は入れない(本名を入れて遊ぶ人もいるので、外に出す文には順位と結果だけ)
+  shareText = `サッカー人生スロット ${saved.lives ?? 1}回目の人生\n${rankLine}【${rarName}】${head}\n#サッカー人生スロット\n${SITE_URL}`;
+  const t = encodeURIComponent(shareText);
+  $("shX").href = "https://x.com/intent/post?text=" + t;
+  $("shLine").href = "https://line.me/R/share?text=" + t;
+  $("shThreads").href = "https://www.threads.net/intent/post?text=" + t;
+}
+// 結果を1枚の画像(1080x1350)にする
+async function makeCardImage({ head, rankLine, rar, rarName, num, ovr }) {
+  cardBlob = null; $("btnSaveCard").disabled = true;
+  try {
+    const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const g = cv.getContext("2d"), D = '"Dela Gothic One", "Hiragino Sans", sans-serif', B = '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif';
+    if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load('64px "Dela Gothic One"', head + rarName + "サッカー人生スロット0123456789"), document.fonts.load('900 40px "Zen Kaku Gothic New"', playerName + rankLine)]).catch(() => {});
+    const rr = (x, y, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); };
+    const text = (s, x, y, font, fill, align = "left", stroke = 0, maxW = 0) => {
+      g.font = font; g.textAlign = align; g.lineJoin = "round";
+      if (maxW && g.measureText(s).width > maxW) { const px = parseFloat(font.match(/(\d+)px/)[1]); g.font = font.replace(/\d+px/, Math.floor(px * maxW / g.measureText(s).width) + "px"); }
+      if (stroke) { g.lineWidth = stroke; g.strokeStyle = "#000"; g.strokeText(s, x, y); }
+      g.fillStyle = fill; g.fillText(s, x, y);
+    };
+    g.fillStyle = "#06120d"; g.fillRect(0, 0, W, H); g.fillStyle = "#0c2a1c"; for (let y = 90; y < H; y += 180) g.fillRect(0, y, W, 90);
+    const svg = playerSVG(playerName, life.pos, rar, num).replace(/<text[\s\S]*?<\/text>/, "").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="680" ');
+    const img = new Image();
+    await new Promise((ok, ng) => { img.onload = ok; img.onerror = ng; img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+    const ax = 190, ay = 170, aw = 700, ah = Math.round(aw * 340 / 300);
+    g.fillStyle = ["#b9c7c0", "#3fa9ff", "#ff3b57", "#ffcb3d", "#ffcb3d", "#ffffff"][rar]; rr(ax - 12, ay - 12, aw + 24, ah + 24, 38); g.fill();
+    g.save(); rr(ax, ay, aw, ah, 28); g.clip(); g.drawImage(img, ax, ay, aw, ah);
+    text(String(num), ax + aw / 2, ay + ah * 292 / 340, `${Math.round(44 * aw / 300)}px ${D}`, KIT[life.pos][1], "center", 7);
+    const gr = g.createLinearGradient(0, ay + ah - 220, 0, ay + ah); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.65, "rgba(0,0,0,.88)");
+    g.fillStyle = gr; g.fillRect(ax, ay + ah - 220, aw, 220); g.restore();
+    text("サッカー人生スロット", W / 2, 112, `64px ${D}`, "#ffcb3d", "center", 8);
+    text(rarName, ax + 30, ay + 86, `68px ${D}`, rar === 5 ? "#ffcb3d" : "#fff", "left", 8);
+    text(String(ovr), ax + aw - 30, ay + 104, `104px ${D}`, "#ffcb3d", "right", 8);
+    text(life.pos, ax + aw - 30, ay + 150, `36px ${D}`, "#fff", "right", 6);
+    text(playerName, ax + 32, ay + ah - 72, `900 58px ${B}`, "#fff", "left", 6, aw - 64);
+    text(`${POS_NAME[life.pos]}・背番号${num}`, ax + 32, ay + ah - 26, `700 30px ${B}`, "#ffcb3d");
+    text(head, W / 2, ay + ah + 118, `76px ${D}`, "#fff", "center", 8, W - 120);
+    text(rankLine, W / 2, ay + ah + 200, `900 46px ${B}`, "#ffcb3d", "center", 0, W - 120);
+    text(SITE_URL.replace("https://", "").replace(/\/$/, ""), W / 2, H - 52, `700 32px ${B}`, "#8ea79a", "center");
+    cardBlob = await new Promise((r) => cv.toBlob(r, "image/png"));
+    $("btnSaveCard").disabled = !cardBlob;
+  } catch {}
+}
+async function saveCard() {
+  if (!cardBlob) return;
+  Snd.click();
+  const file = new File([cardBlob], "soccer-slot-card.png", { type: "image/png" });
+  // スマホは共有シート(写真に保存・LINE・X などへ)、パソコンはダウンロード
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], text: shareText }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(cardBlob); a.download = file.name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
 // [見出し, 説明, プロか, カードの格]
 function pathOf(rank) {
   if (life.univ) {
@@ -1228,10 +1304,13 @@ async function showResult() {
   $("resCups").innerHTML = [`進路: ${["地元の少年団", ...life.path].join(" → ")}・最後は${ROLE_NAMES[life.role]}`, ...cups].map((c) => `<li>${c}</li>`).join("");
   const bestRank = life.univ ? life.hsRank ?? 1500 : rank; // 自己ベストは高3の順位で比べる
   if (!saved.best || bestRank < saved.best.rank) { saved.best = { rank: bestRank, ovr: Math.round(x), name: playerName }; store.save(saved); }
-  $("resCard").hidden = true; $("btnAgain").hidden = true;
+  const rarName = ["N", "R", "SR", "SSR", "LEGEND", "WORLD"][rar], rankLine = `${$("resRankK").textContent} ${fmt(rank)}位`;
+  setShare(head, rankLine, rarName); $("btnSaveCard").hidden = !window.WEB_BUILD;
+  if (window.WEB_BUILD) makeCardImage({ head, rankLine, rar, rarName, num, ovr: Math.round(x) });
+  $("resCard").hidden = true; $("btnAgain").hidden = true; $("shareRow").hidden = true;
   show("scResult");
   Snd.drumroll(1.3); await wait(1300);
-  $("resHead").textContent = head; $("resCard").hidden = false; $("btnAgain").hidden = false;
+  $("resHead").textContent = head; $("resCard").hidden = false; $("btnAgain").hidden = false; $("shareRow").hidden = false;
   if (!reduced) { $("pcard").classList.add("in"); }
   if (rar === 5) { Snd.jackpot(4); flash("rb"); stampede(); rainOn($("pcard")); buzz([80, 40, 80, 40, 300]); }
   else if (pro) { Snd.jackpot(3); flash("rb"); } else { Snd.reveal(rar >= 1); if (rar >= 1) { Snd.kyuin(0.1, 0.7); flash("wh"); } }
@@ -1263,6 +1342,7 @@ $("btnCupNext").addEventListener("click", () => {
   }
   backToPlay();
 });
+$("btnSaveCard").addEventListener("click", saveCard);
 $("btnAgain").addEventListener("click", () => { Snd.click(); life = null; paintTitle(); show("scTitle"); });
 $("btnSnd").addEventListener("click", () => {
   const on = $("btnSnd").getAttribute("aria-pressed") !== "true";

@@ -33,6 +33,7 @@ writeFileSync(join(dir, "docs", "index.html"), `<!doctype html>
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23fff' stroke='%23111' stroke-width='2'/%3E%3Cpath d='M16 9l7 5-3 8h-8l-3-8z' fill='%23111'/%3E%3C/svg%3E">
+<script>window.WEB_BUILD = true; // 画像の保存はWeb版だけ(claude.ai 版は保存が止められている)</script>
 <style>html{padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px);background:#06120d}body{margin:0}[hidden]{display:none!important}</style>
 ${head}</head>
 <body>
