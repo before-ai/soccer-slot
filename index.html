@@ -66,9 +66,9 @@
   .year .u { font-size: 0.55em; color: var(--gold); margin-right: 8px; letter-spacing: 0.04em; }
   .team { margin: 2px 0 0; font-size: 0.74rem; font-weight: 700; color: var(--muted); }
   .snd { min-height: 44px; min-width: 76px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--cab); font-weight: 700; font-size: 0.8rem; }
-  .steps { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
+  .steps { display: grid; grid-template-columns: repeat(var(--n, 12), 1fr); gap: 3px; }
   .steps i { height: 5px; border-radius: 3px; background: var(--line); }
-  .steps i:nth-child(6), .steps i:nth-child(9) { margin-right: 5px; }
+  .steps i:nth-child(6), .steps i:nth-child(9), .steps i:nth-child(12):not(:last-child) { margin-right: 5px; }
   .steps i.done { background: var(--green); }
   .steps i.jack { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
   .steps i.now { background: var(--ink); }
@@ -176,7 +176,7 @@
   .bars { display: grid; gap: 6px; }
   .bars .row { display: grid; grid-template-columns: 5.2em minmax(0, 1fr) 2.2em; gap: 8px; align-items: center; font-size: 0.8rem; font-weight: 700; }
   .bars .row .num { text-align: right; }
-  .hist { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; align-items: end; height: 56px; }
+  .hist { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; align-items: end; height: 56px; }
   .hist i { background: var(--green); border-radius: 2px 2px 0 0; min-height: 2px; }
   .hist i.jack { background: var(--gold); }
   .cups { margin: 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--muted); display: grid; gap: 2px; }
@@ -249,6 +249,7 @@
   .offer span { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
   .offer .eff { color: var(--gold); }
   .offer.o1 { border-color: var(--blue); }
+  .offer.o3 { border-color: transparent; background: linear-gradient(var(--cab), var(--cab)) padding-box, var(--rainbow) border-box; box-shadow: 0 0 24px #fff6; }
   .offer.o2 { border-color: var(--gold); box-shadow: 0 0 20px color-mix(in srgb, var(--gold) 45%, transparent); }
   .offer:active { transform: translateY(2px); }
 
@@ -265,7 +266,7 @@
     <p class="eyebrow">同い年の高校サッカー部員 46,000人</p>
     <h1 class="logo">サッカー人生<small>スロット</small></h1>
     <p class="lead">高卒でJクラブに入れるのは、同い年の約2,700人に1人(公開情報からの目安)。</p>
-    <p class="muted" style="margin:0">小学1年から高校3年まで、12年を1年ずつ蹴って回す。緑以上の目が3つそろうと覚醒。小6と中3の終わりにスカウトの声がかかれば、進路を選べる。</p>
+    <p class="muted" style="margin:0">小学1年から高校3年まで、12年を1年ずつ蹴って回す。緑以上の目が3つそろうと覚醒。小6と中3の終わりにスカウトの声がかかれば、進路を選べる(強豪校やJクラブのユースも)。高3でプロに届かなくても、上位なら大学でもう4年。</p>
     <p style="margin:0;font-weight:700;color:var(--gold)">音が命のゲームです。音量を上げて、iPhoneはマナーモードを解除してください。</p>
     <div>
       <label class="field-label" for="inName">名前</label>
@@ -286,8 +287,10 @@
       <summary>確率と出典</summary>
       <ul>
         <li>同い年 46,000人: 全国高体連「加盟・登録状況」令和7年度のサッカー登録 137,925人を3学年で割った概数。<a href="https://imasports.jp/high-school-football-and-club-team/" target="_blank" rel="noopener">紹介記事</a>経由で確かめた数字で、男子だけの値かどうかは公式資料と照合できていません。</li>
-        <li>高卒でJクラブ 17人: ゲキサカ「<a href="https://web.gekisaka.jp/pickup/detail/?407353-407353-fl=" target="_blank" rel="noopener">[高校・ユース]Jクラブ25年加入内定者一覧</a>」(2月7日時点)から高校所属の選手を数えました。Jクラブユースからの昇格(同じ一覧で50人)は高校の部活ではないので入れていません。</li>
+        <li>高卒でJクラブ 17人: ゲキサカ「<a href="https://web.gekisaka.jp/pickup/detail/?407353-407353-fl=" target="_blank" rel="noopener">[高校・ユース]Jクラブ25年加入内定者一覧</a>」(2月7日時点)から高校所属の選手を数えました。</li>
+        <li>ユースからトップ昇格 50人: 同じ一覧から数えました。ゲームでは、部活から17人・ユースから50人がプロになるように、それぞれの順位の線を引いています。</li>
         <li>大学経由 約95人: ゲキサカの<a href="https://web.gekisaka.jp/pickup/detail/?453066-453066-fl" target="_blank" rel="noopener">大卒27年加入内定者一覧</a>から数えた目安。Jユース出身の選手も含むので、高校サッカー部の出身に限ると実際はもっと少なくなります。</li>
+        <li>大学編: 進めるのは高3で1,500位以内(プロを除く約1,430人)。この人数はゲーム上の設定です。そのうち上位95人が大卒でJクラブに入ります。</li>
         <li>海外へ渡る 3人: これはゲーム上の設定で、出典のある数字ではありません。</li>
         <li>能力の伸び・大会の勝ち負け・覚醒・スカウト・スタメン争いはゲーム用の作りものです。順位は、同じ抽選を300万回まわした分布の中での位置です。</li>
         <li>実在の選手・学校・クラブは出てきません。記録はこの端末の中だけに残ります。</li>
@@ -357,7 +360,7 @@
     <h2 id="resHead"></h2>
     <div class="card" id="resCard">
       <div class="pcard" id="pcard"></div>
-      <div><div class="muted" style="font-size:.72rem;font-weight:700">同い年 46,000人中</div><span class="num" style="font-size:2.2rem;line-height:1.1;color:var(--gold)" id="resRank"></span></div>
+      <div><div class="muted" style="font-size:.72rem;font-weight:700" id="resRankK">同い年 46,000人中</div><span class="num" style="font-size:2.2rem;line-height:1.1;color:var(--gold)" id="resRank"></span></div>
       <p class="path" id="resPath"></p>
       <dl class="facts">
         <div><dt>素質設定</dt><dd id="resSet"></dd></div>
@@ -366,7 +369,7 @@
       </dl>
       <div class="bars" id="resBars"></div>
       <div>
-        <div class="muted" style="font-size:.72rem;font-weight:700;margin-bottom:4px">総合の伸び(小1→高3、金色は覚醒した年)</div>
+        <div class="muted" style="font-size:.72rem;font-weight:700;margin-bottom:4px">総合の伸び(金色は覚醒した年)</div>
         <div class="hist" id="resHist"></div>
       </div>
       <ul class="cups" id="resCups"></ul>
@@ -382,9 +385,15 @@
 const CORE = (() => {
   const COHORT = 46000;   // 高校サッカー部の同学年(高体連の登録 137,925人 ÷ 3学年)
   const PRO_HS = 17;      // 高卒でJクラブに入る人数(25年加入の内定者一覧から数えた)
+  const PRO_YOUTH = 50;   // Jクラブユースからトップに昇格する人数(同じ一覧から数えた)
+  // 上の人数になるように gen.mjs で求めた「高3の順位がここまでならプロ」の線。上位はユース所属が多いので、部活とユースで線が違う
+  const LINE_HS = 79, LINE_YOUTH = 66;
   const PRO_UNIV = 95;    // 大学経由でJクラブに入る人数の目安(Jユース出身を含む)
   const ABROAD = 3;       // 海外へ渡る人数。これはゲーム上の設定で、出典のある数字ではない
   const YEARS = 12;       // 小1〜高3
+  const UNIV_YEARS = 4;   // 大学編
+  const UNIV_LINE = 1500; // 高3でこの順位以内(プロを除く)なら強豪大学から推薦が来る。ゲーム上の設定
+  const UNIV_COHORT = 1430; // 大学編に進む同い年のおよその人数(UNIV_LINE からプロになった人を引いた数)
 
   // 素質設定1〜6: [出現率, 成長倍率]
   const SETTINGS = [[0.34, 0.78], [0.26, 0.9], [0.18, 1.0], [0.12, 1.12], [0.07, 1.26], [0.03, 1.45]];
@@ -397,15 +406,18 @@ const CORE = (() => {
   const P = {
     BASE: 2.9,     // 1能力の1年あたり平均成長
     HOT: 5,        // これ以上の成長を「熱い目」と数える
-    ZONE: 1.15,     // 覚醒ゾーン中の成長倍率
+    ZONE: 1.15,    // 覚醒ゾーン中の成長倍率
     BONUS: 1,      // 覚醒した年の全能力ボーナス
     KEY: 1.15, SUB: 0.925,          // ポジションの得意能力/その他の伸び
     TEAM_AT: [5, 8],                // 小6・中3を終えた時点でスカウトが来る
-    TEAM_CUT: [[29, 39], [40, 55]], // 総合がこの値以上なら 中堅 / 強豪 から声がかかる
-    TEAM_MULT: [1, 1.05, 1.1],          // チームの格(0ふつう 1中堅 2強豪)ごとの成長倍率
+    TEAM_CUT: [[29, 39, 46], [40, 55, 62]], // 総合がこの値以上なら 中堅 / 強豪 / Jクラブの下部組織 から声がかかる
+    TEAM_MULT: [1, 1.05, 1.1, 1.14],      // チームの格(0ふつう 1中堅 2強豪 3Jクラブの下部組織)ごとの成長倍率
     ROLE_MULT: [0.85, 0.95, 1.08, 1.15],  // 立場(0ベンチ外 1ベンチ 2スタメン 3エース)ごとの成長倍率。試合に出るほど伸びる
     REF: [9.3, 12.3, 15.2, 18.2, 21.2, 24.2, 27.2, 30.2, 33.2, 36.2, 39.2, 42.2], // 各学年を終えた時点の「ふつうの総合」。立場はこれとの比で決まる
-    ROLE_CUT: [[0.8, 0.95, 1.3], [1.0, 1.3, 1.7], [1.45, 1.75, 2.2]], // 格ごとの ベンチ入り/スタメン/エース の壁(REF比)
+    ROLE_CUT: [[0.8, 0.95, 1.3], [1.0, 1.3, 1.7], [1.45, 1.72, 2.05], [1.7, 1.95, 2.3]], // 格ごとの ベンチ入り/スタメン/エース の壁(REF比)
+    UNIV_G: 0.45,                   // 大学での伸び(高3の終わりの勢いに対する割合)
+    REF_U: [76.9, 78.6, 80.4, 82, 83.6],    // 大学編: 入学時と各学年を終えた時点の「強豪大学のふつうの総合」
+    ROLE_CUT_U: [0.94, 1.0, 1.1],
   };
   // 6能力の並び: 0シュート 1パス 2ドリブル 3スピード 4フィジカル 5守備
   const KEYS = { FW: [0, 3], MF: [1, 2], DF: [5, 4], GK: [0, 3] };
@@ -419,7 +431,7 @@ const CORE = (() => {
     const stats = [];
     for (let i = 0; i < 6; i++) stats.push(3 + Math.floor(rng() * 8));
     return {
-      pos, stats, year: 0, zone: false, chain: 0, maxChain: 0, jackpots: 0, team: 0, role: 1, offer: 0, pending: false, hist: [],
+      pos, stats, year: 0, zone: false, chain: 0, maxChain: 0, jackpots: 0, team: 0, role: 1, offer: 0, pending: false, univ: false, hist: [],
       setting: pick(SETTINGS, rng(), (s) => s[0]) + 1,
       type: TYPES[pick(TYPES, rng(), (t) => t.p)].id,
     };
@@ -430,26 +442,31 @@ const CORE = (() => {
     for (let i = 0; i < 6; i++) s += life.stats[i] * (k.includes(i) ? 0.25 : 0.125);
     return s;
   }
+  const cut3 = (r, c) => (r >= c[2] ? 3 : r >= c[1] ? 2 : r >= c[0] ? 1 : 0);
   // 立場。入ったチームの格が高いほど壁が高い
   function roleOf(x, yearsDone, team) {
     if (yearsDone < 1) return 1;
-    const r = x / P.REF[yearsDone - 1], c = P.ROLE_CUT[team];
-    return r >= c[2] ? 3 : r >= c[1] ? 2 : r >= c[0] ? 1 : 0;
+    return cut3(x / P.REF[yearsDone - 1], P.ROLE_CUT[team]);
   }
+  const roleOfU = (x, yearsDone) => cut3(x / P.REF_U[yearsDone - YEARS], P.ROLE_CUT_U);
   // 進路を選ぶ(スカウトの声がかかった格まで選べる)
   function chooseTeam(life, tier) {
     life.team = Math.max(0, Math.min(life.offer, tier)); life.pending = false;
     life.role = roleOf(ovr(life), life.year, life.team);
   }
+  // 高3を終えて強豪大学へ進む
+  function enterUniv(life) { life.univ = true; life.zone = false; life.chain = 0; life.role = roleOfU(ovr(life), YEARS); }
+  // 高3を終えた時点でプロになれる順位の線
+  const proLine = (life) => (life.team === 3 ? LINE_YOUTH : LINE_HS);
   function tierOf(g) { return g >= 14 ? 5 : g >= 10 ? 4 : g >= 7 ? 3 : g >= 5 ? 2 : g >= 3 ? 1 : 0; }
 
   // 1年ぶんを回す。life を書き換え、その年の結果を返す
   function spin(life, rng) {
-    const y = life.year;
+    const y = life.year, univ = y >= YEARS;
     const t = TYPES.find((x) => x.id === life.type);
-    const age = t.a + (t.b - t.a) * (y / (YEARS - 1));
+    const age = univ ? t.b * P.UNIV_G : t.a + (t.b - t.a) * (y / (YEARS - 1));
     const wasZone = life.zone;
-    const base = P.BASE * SETTINGS[life.setting - 1][1] * age * (wasZone ? P.ZONE : 1) * P.TEAM_MULT[life.team] * P.ROLE_MULT[life.role];
+    const base = P.BASE * SETTINGS[life.setting - 1][1] * age * (wasZone ? P.ZONE : 1) * (univ ? 1 : P.TEAM_MULT[life.team]) * P.ROLE_MULT[life.role];
     const k = KEYS[life.pos];
     const growth = [];
     let hot = 0;
@@ -467,27 +484,27 @@ const CORE = (() => {
     life.zone = jackpot;
     const after = ovr(life);
     life.hist.push(after);
-    const roleBefore = life.role, ti = P.TEAM_AT.indexOf(y);
+    const roleBefore = life.role, ti = univ ? -1 : P.TEAM_AT.indexOf(y);
     life.year = y + 1;
     // 小6・中3を終えたらスカウトの声がかかる格を決め、進路の選択待ちにする
-    if (ti >= 0) { life.offer = after >= P.TEAM_CUT[ti][1] ? 2 : after >= P.TEAM_CUT[ti][0] ? 1 : 0; life.pending = true; }
-    else life.role = roleOf(after, life.year, life.team);
+    if (ti >= 0) { const c = P.TEAM_CUT[ti]; life.offer = after >= c[2] ? 3 : after >= c[1] ? 2 : after >= c[0] ? 1 : 0; life.pending = true; }
+    else life.role = univ ? roleOfU(after, life.year) : roleOf(after, life.year, life.team);
     return { year: y, growth, tiers: growth.map(tierOf), hot, jackpot, wasZone, before, after, roleBefore, roleAfter: life.role };
   }
 
   // 順位表 table[年][総合k] = その総合以上の人の割合。総合の小数は対数で補間する
-  function rank(table, yearIdx, x) {
+  function rank(table, yearIdx, x, cohort = COHORT) {
     const row = table[yearIdx];
     const lo = Math.max(0, Math.min(98, Math.floor(x)));
     const f = Math.max(0, Math.min(1, x - lo));
     const a = Math.log(Math.max(row[lo], 1e-9)), b = Math.log(Math.max(row[lo + 1], 1e-9));
     const frac = Math.exp(a + (b - a) * f);
-    return Math.max(1, Math.min(COHORT, Math.round(frac * COHORT)));
+    return Math.max(1, Math.min(cohort, Math.round(frac * cohort)));
   }
 
-  return { COHORT, PRO_HS, PRO_UNIV, ABROAD, YEARS, SETTINGS, TYPES, P, KEYS, newLife, ovr, tierOf, roleOf, chooseTeam, spin, rank };
+  return { LINE_HS, LINE_YOUTH, COHORT, PRO_HS, PRO_YOUTH, PRO_UNIV, ABROAD, YEARS, UNIV_YEARS, UNIV_LINE, UNIV_COHORT, SETTINGS, TYPES, P, KEYS, newLife, ovr, tierOf, roleOf, roleOfU, chooseTeam, enterUniv, proLine, spin, rank };
 })();
-const TABLE = [[1,1,1,1,1,0.9998,0.9936,0.9469,0.7981,0.5479,0.3017,0.1448,0.06824,0.03123,0.01269,0.00445,0.001377,0.000357,0.000067,0.00001233,0.000001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,0.9999,0.9983,0.9841,0.9319,0.8242,0.6678,0.5003,0.3486,0.2351,0.1587,0.1071,0.07185,0.04751,0.03088,0.01934,0.01156,0.006477,0.003386,0.001655,0.0007427,0.000308,0.000111,0.00003833,0.00001067,0.000001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,0.9995,0.9949,0.974,0.9206,0.8359,0.7216,0.5973,0.4812,0.3747,0.2866,0.2182,0.1666,0.1279,0.09819,0.07517,0.0569,0.04226,0.03067,0.02175,0.01501,0.01002,0.006479,0.004052,0.00243,0.001404,0.0007487,0.000378,0.0001877,0.000089,0.000036,0.00001233,0.000003,0.000001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,0.9999,0.9984,0.9906,0.9659,0.915,0.8425,0.756,0.6555,0.5609,0.4741,0.3919,0.3195,0.2587,0.2091,0.17,0.139,0.1137,0.09296,0.07533,0.06027,0.04779,0.03727,0.02872,0.02178,0.01621,0.01184,0.008443,0.005845,0.003974,0.002622,0.001706,0.001042,0.0006173,0.0003607,0.000197,0.0001077,0.00005433,0.000024,0.000008667,0.000003333,0.000001667,0.000001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,0.9996,0.997,0.9868,0.9609,0.9135,0.849,0.7787,0.6979,0.6132,0.5392,0.4703,0.4031,0.3416,0.2874,0.2408,0.2021,0.1707,0.145,0.1233,0.1044,0.088,0.07346,0.06096,0.05006,0.04077,0.03288,0.02623,0.02067,0.01609,0.01231,0.00925,0.006808,0.004953,0.003502,0.002453,0.001656,0.001087,0.0007193,0.0004417,0.0002757,0.0001653,0.000094,0.000053,0.000028,0.000014,0.000007,0.000003,0.000001,6.667e-7,3.333e-7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,0.9999,0.9992,0.9957,0.9842,0.9584,0.9148,0.8568,0.7948,0.7294,0.6558,0.5851,0.5249,0.4678,0.4109,0.3569,0.3082,0.2648,0.2275,0.196,0.1703,0.1483,0.1291,0.112,0.0967,0.08305,0.07088,0.06008,0.05056,0.04226,0.03503,0.02884,0.02354,0.01903,0.01515,0.01195,0.009312,0.007125,0.005417,0.004047,0.002964,0.002124,0.001494,0.001027,0.000695,0.0004607,0.000297,0.000178,0.0001097,0.00006333,0.00003367,0.00001867,0.00001133,0.000006,0.000002333,3.333e-7,3.333e-7,3.333e-7,3.333e-7,3.333e-7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9998,0.9988,0.9946,0.9829,0.9582,0.9181,0.8656,0.8085,0.7526,0.6902,0.6248,0.566,0.5159,0.4665,0.4164,0.3683,0.3238,0.2832,0.2459,0.2136,0.1871,0.1656,0.1473,0.131,0.1161,0.1022,0.08938,0.07767,0.06697,0.05716,0.0483,0.04067,0.03429,0.02918,0.02477,0.02084,0.0174,0.01434,0.01166,0.009283,0.007341,0.005748,0.004447,0.003369,0.002504,0.001863,0.001355,0.0009757,0.0006937,0.0004853,0.0003267,0.0002107,0.0001303,0.000085,0.00004967,0.00003033,0.00001733,0.000007,0.000003333,0.000001667,0.000001,3.333e-7,3.333e-7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9997,0.9985,0.9941,0.9826,0.9595,0.9225,0.8747,0.8213,0.7699,0.7171,0.6587,0.6017,0.5523,0.5087,0.4647,0.4202,0.3768,0.3356,0.2968,0.2613,0.2299,0.203,0.181,0.1627,0.1467,0.1321,0.1186,0.1057,0.09371,0.08236,0.07185,0.06224,0.0536,0.04604,0.03947,0.03402,0.02941,0.02545,0.02196,0.01879,0.01589,0.01328,0.01099,0.008976,0.007238,0.005744,0.004554,0.003541,0.002722,0.002059,0.001572,0.001165,0.0008513,0.0006243,0.0004417,0.0002973,0.0002,0.000131,0.000085,0.000052,0.00003133,0.00001633,0.000009,0.000004333,0.000002,3.333e-7,3.333e-7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9999,0.9997,0.9984,0.994,0.9829,0.9614,0.9277,0.8833,0.8337,0.7848,0.7382,0.6869,0.634,0.5842,0.5413,0.5025,0.4625,0.4222,0.3828,0.3444,0.3079,0.2743,0.2443,0.218,0.1955,0.1767,0.1607,0.1463,0.133,0.1204,0.1083,0.09674,0.086,0.07591,0.06678,0.05833,0.05086,0.04429,0.03857,0.0338,0.02969,0.02602,0.02278,0.01977,0.01699,0.01448,0.01224,0.01023,0.00846,0.006915,0.005586,0.004489,0.003528,0.002751,0.00212,0.001628,0.001243,0.000921,0.0006833,0.000492,0.0003567,0.0002463,0.0001507,0.00009667,0.00006367,0.000034,0.00001867,0.00001,0.000005333,0.000002,6.667e-7,3.333e-7,3.333e-7,3.333e-7,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9999,0.9996,0.9982,0.994,0.9836,0.9637,0.9327,0.8918,0.8454,0.7985,0.7551,0.7101,0.6617,0.614,0.5704,0.5324,0.4967,0.4602,0.4235,0.387,0.3516,0.3183,0.2873,0.2588,0.2323,0.209,0.1891,0.1725,0.1584,0.1454,0.1332,0.1215,0.1103,0.09961,0.08956,0.08004,0.07137,0.06336,0.05614,0.04952,0.04349,0.03817,0.03357,0.02964,0.02621,0.02322,0.02047,0.01787,0.0155,0.01329,0.01126,0.009477,0.007875,0.006497,0.005292,0.004217,0.00332,0.002583,0.002014,0.001521,0.001144,0.0008483,0.0006213,0.000432,0.0002953,0.0001993,0.000127,0.00007367,0.00003633,0.00001833,0.000008,0.000002667,0.000001667,6.667e-7,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9999,0.9995,0.9981,0.9939,0.9841,0.9657,0.9373,0.8995,0.8562,0.8114,0.7696,0.7289,0.6852,0.6405,0.5979,0.5588,0.5244,0.4915,0.4578,0.4238,0.3904,0.358,0.3271,0.2981,0.2708,0.2454,0.2227,0.2027,0.1853,0.1706,0.1575,0.1452,0.1337,0.1226,0.1121,0.1022,0.09282,0.08386,0.07569,0.06799,0.06084,0.05434,0.0484,0.04298,0.03812,0.03386,0.03014,0.0269,0.02394,0.02121,0.01867,0.01634,0.01414,0.01215,0.01035,0.008673,0.007151,0.005831,0.004705,0.003721,0.002917,0.002224,0.001645,0.001206,0.0008673,0.000609,0.0004123,0.000266,0.000171,0.0001007,0.00005067,0.00002333,0.000008667,0.000004333,0.000001,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9999,0.9994,0.9979,0.9936,0.984,0.9668,0.9405,0.906,0.8656,0.8233,0.7825,0.7445,0.7048,0.6634,0.6227,0.584,0.5488,0.5175,0.4866,0.4552,0.4239,0.3935,0.3635,0.3345,0.3071,0.2812,0.2575,0.2357,0.2161,0.1984,0.183,0.1694,0.1572,0.1456,0.1347,0.1243,0.1145,0.1051,0.09618,0.0877,0.0797,0.07234,0.06546,0.05913,0.05321,0.04782,0.04289,0.03841,0.03442,0.03086,0.02763,0.02474,0.02202,0.01948,0.01709,0.01486,0.01276,0.01086,0.009107,0.007512,0.006102,0.004826,0.003735,0.002829,0.002094,0.001464,0.001011,0.000677,0.0004293,0.0002617,0.0001487,0.00007367,0.000031,0.000009667,0.000002333,3.333e-7,0]];
+const TABLE = [[1,1,1,1,1,0.9998,0.9936,0.9466,0.7973,0.5475,0.3014,0.1446,0.06832,0.03133,0.01273,0.004468,0.001358,0.0003423,0.00007867,0.00001033,0.000001333,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,0.9999,0.9983,0.9841,0.9318,0.8233,0.6667,0.4994,0.3482,0.235,0.1587,0.1071,0.07157,0.04748,0.03085,0.01932,0.01152,0.006462,0.003372,0.00164,0.0007127,0.0003033,0.000117,0.00003967,0.000013,0.000003,3.333e-7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,0.9995,0.9949,0.9739,0.9205,0.8353,0.7209,0.5966,0.4809,0.3744,0.2868,0.2186,0.167,0.1282,0.09849,0.07526,0.05683,0.04218,0.03071,0.02175,0.01491,0.009924,0.006442,0.004009,0.002429,0.001354,0.0007297,0.0003727,0.000173,0.00009033,0.000036,0.00001367,0.000003667,0.000002,6.667e-7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,0.9999,0.9984,0.9906,0.9659,0.9149,0.842,0.7556,0.6546,0.5603,0.4739,0.3917,0.3195,0.2589,0.2092,0.1702,0.1394,0.1142,0.09327,0.07554,0.06047,0.04784,0.0373,0.02865,0.02166,0.01612,0.01176,0.008351,0.005781,0.003936,0.002582,0.001669,0.001024,0.000601,0.000336,0.000193,0.00009433,0.000048,0.00002533,0.000009667,0.000003,3.333e-7,3.333e-7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,0.9996,0.997,0.9868,0.9609,0.9134,0.8487,0.778,0.6972,0.6129,0.5388,0.4701,0.4028,0.3417,0.2875,0.2409,0.2024,0.1711,0.1454,0.1237,0.1049,0.0883,0.07371,0.06099,0.05022,0.04081,0.03281,0.02617,0.02058,0.01596,0.01217,0.009213,0.006806,0.004937,0.003508,0.002443,0.001649,0.001095,0.0007027,0.0004407,0.000263,0.0001483,0.00008067,0.00004333,0.00002267,0.00001267,0.000005,0.000002,6.667e-7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,0.9999,0.9992,0.9956,0.9842,0.9585,0.9146,0.8565,0.7943,0.7287,0.6553,0.5846,0.5245,0.4674,0.4105,0.3571,0.3083,0.265,0.2277,0.1966,0.1708,0.149,0.1297,0.1126,0.09717,0.08336,0.07106,0.06016,0.05065,0.04229,0.03504,0.02878,0.02346,0.01888,0.01506,0.01191,0.009299,0.007134,0.005422,0.004031,0.002958,0.002114,0.001481,0.001026,0.0006747,0.000451,0.0002727,0.000165,0.00009667,0.00005833,0.00003233,0.000017,0.00001067,0.000005,0.000002667,0.000001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9998,0.9988,0.9947,0.9829,0.9582,0.9179,0.865,0.808,0.7521,0.6895,0.6241,0.5654,0.5155,0.4658,0.416,0.3682,0.3239,0.2834,0.246,0.2139,0.1875,0.1663,0.148,0.1317,0.1166,0.1026,0.08973,0.07794,0.06703,0.05715,0.04844,0.04099,0.03487,0.02968,0.02516,0.02113,0.0174,0.0142,0.01147,0.009187,0.007326,0.005802,0.004532,0.003468,0.002588,0.001919,0.001392,0.0009773,0.000684,0.0004783,0.000329,0.000217,0.0001387,0.00008833,0.00005233,0.000029,0.00001667,0.000008667,0.000005,0.000003333,0.000001667,3.333e-7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9997,0.9985,0.9942,0.9826,0.9594,0.9225,0.8743,0.8207,0.7694,0.7164,0.6581,0.6012,0.5516,0.5082,0.4642,0.4197,0.3767,0.3356,0.2969,0.2613,0.2298,0.2033,0.1814,0.1635,0.1473,0.1327,0.1191,0.1062,0.09411,0.08273,0.0721,0.06251,0.05401,0.0464,0.04011,0.03479,0.03013,0.02604,0.02229,0.01887,0.01582,0.01317,0.01087,0.008931,0.007319,0.005919,0.004762,0.003716,0.002881,0.002185,0.001636,0.001206,0.0008877,0.0006383,0.000457,0.000326,0.0002267,0.000152,0.00009733,0.00006033,0.00003633,0.00001967,0.000009667,0.000007333,0.000004667,0.000002,3.333e-7,3.333e-7,3.333e-7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9997,0.9983,0.994,0.9829,0.9614,0.9275,0.8832,0.8332,0.7843,0.7376,0.6864,0.6334,0.5836,0.5407,0.5019,0.4622,0.422,0.3825,0.3442,0.3077,0.274,0.2441,0.2181,0.1959,0.1771,0.1613,0.1469,0.1336,0.1208,0.1087,0.09713,0.08617,0.07613,0.06701,0.05863,0.05134,0.0449,0.03941,0.03458,0.03032,0.02648,0.02304,0.0199,0.017,0.01438,0.01215,0.01024,0.008531,0.007063,0.005803,0.004714,0.003732,0.002968,0.002329,0.001777,0.001328,0.001008,0.0007383,0.000538,0.0003733,0.0002623,0.000182,0.0001157,0.00007333,0.00004167,0.00002567,0.00001267,0.000007333,0.000002667,0.000002333,0.000001333,3.333e-7,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9999,0.9996,0.9983,0.994,0.9836,0.9637,0.9325,0.8917,0.8451,0.7981,0.7547,0.7096,0.6611,0.6135,0.5695,0.5317,0.4961,0.4597,0.423,0.3868,0.3515,0.318,0.287,0.2587,0.2327,0.2095,0.1896,0.1729,0.1588,0.1458,0.1336,0.1218,0.1106,0.09984,0.08979,0.08038,0.07175,0.06385,0.05662,0.05009,0.04414,0.03893,0.03436,0.03042,0.02693,0.02373,0.02075,0.01794,0.01533,0.01306,0.0111,0.009392,0.007932,0.006686,0.005546,0.004531,0.003645,0.002883,0.002246,0.001723,0.001302,0.0009467,0.0006763,0.0004837,0.0003443,0.0002337,0.00015,0.00009267,0.000048,0.00002467,0.000014,0.000006,0.000003667,6.667e-7,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9999,0.9995,0.9981,0.9939,0.9841,0.9656,0.9371,0.8994,0.8559,0.8109,0.7692,0.7283,0.6845,0.6399,0.5973,0.558,0.5236,0.4908,0.4572,0.4234,0.3903,0.3577,0.3269,0.2977,0.2704,0.2455,0.2229,0.203,0.1856,0.1709,0.1577,0.1454,0.1339,0.1229,0.1123,0.1024,0.09299,0.08422,0.07607,0.06852,0.06142,0.05494,0.04891,0.04355,0.03878,0.03469,0.03099,0.02758,0.02436,0.02144,0.01871,0.0162,0.01394,0.01194,0.01025,0.008677,0.007327,0.006132,0.00504,0.004097,0.003246,0.002516,0.001907,0.001412,0.001009,0.0007113,0.000484,0.0003207,0.0001973,0.0001153,0.000063,0.000035,0.000014,0.000008,0.000002667,3.333e-7,3.333e-7,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9999,0.9994,0.9979,0.9936,0.984,0.9667,0.9404,0.9058,0.8654,0.8228,0.782,0.7439,0.7041,0.6628,0.6219,0.5831,0.548,0.5167,0.4858,0.4547,0.4236,0.393,0.3631,0.3344,0.3068,0.2812,0.2574,0.2358,0.2162,0.1987,0.1832,0.1697,0.1573,0.1458,0.1349,0.1246,0.1147,0.1052,0.09643,0.08795,0.08006,0.07274,0.06596,0.05953,0.05368,0.04828,0.04345,0.03905,0.0351,0.03146,0.02818,0.0251,0.02218,0.01953,0.01704,0.0148,0.01271,0.01083,0.009184,0.007726,0.006391,0.005184,0.004117,0.003175,0.002385,0.001758,0.001261,0.000849,0.0005277,0.0003197,0.0001773,0.00009,0.00004133,0.000019,0.000006667,0.000001,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9837,0.9137,0.8224,0.7266,0.6362,0.5546,0.484,0.4155,0.351,0.2911,0.236,0.1878,0.1435,0.1055,0.07211,0.04349,0.01957,0.004806,0.0007685,0.0001299,0.00002165,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9995,0.9847,0.937,0.8669,0.7786,0.6878,0.6037,0.5284,0.4642,0.3973,0.3341,0.2748,0.2202,0.1701,0.1261,0.0886,0.05674,0.02993,0.01206,0.003799,0.001093,0.0002273,0.00004329,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9984,0.9844,0.9467,0.8907,0.8185,0.735,0.6501,0.5703,0.504,0.4403,0.3749,0.3119,0.2535,0.1988,0.1483,0.1049,0.06958,0.04001,0.01901,0.007901,0.002663,0.000855,0.0001515,0.00002165,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0.9999,0.9974,0.9828,0.9509,0.9029,0.8449,0.7723,0.6917,0.611,0.5402,0.4775,0.4132,0.3478,0.2839,0.2247,0.1697,0.1211,0.08092,0.04899,0.02571,0.01154,0.004308,0.00144,0.0003355,0.00003247,0]];
 
 // ───────── 音(全部その場で合成する。音声ファイルは使わない) ─────────
 const Snd = (() => {
@@ -706,13 +723,16 @@ const STAT_NAMES = { field: ["シュート", "パス", "ドリブル", "スピ�
 const POS_NAME = { FW: "フォワード", MF: "ミッドフィルダー", DF: "ディフェンダー", GK: "ゴールキーパー" };
 const TYPE_NAME = { early: "早熟", normal: "ふつう", late: "晩成" };
 const NAMES = ["青井 蓮", "緑川 颯太", "芝野 陽向", "的場 湊", "角田 岳", "走川 駿", "南風原 快", "高嶺 大地"];
-const TEAMS = [["地元の少年団"], ["中学のサッカー部", "街のクラブチーム", "県トレセン常連の強豪クラブ"], ["公立高校", "県ベスト8の私立", "全国常連の強豪校"]];
+const TEAMS = [["地元の少年団"], ["中学のサッカー部", "街のクラブチーム", "県トレセン常連の強豪クラブ", "Jクラブのジュニアユース"], ["公立高校", "県ベスト8の私立", "全国常連の強豪校", "Jクラブのユース"], ["強豪大学"]];
 const CUPS = [
   { at: 6, eyebrow: "U-12 小学6年", title: "小学生最後の大会" },
   { at: 9, eyebrow: "U-15 中学3年", title: "中学最後の夏" },
   { at: 12, eyebrow: "U-18 高校3年", title: "高校最後の選手権" },
+  { at: 16, eyebrow: "U-22 大学4年", title: "大学最後のインカレ" },
 ];
-const ROUNDS = ["地区予選 1回戦", "地区予選 決勝", "県大会 1回戦", "県大会 準決勝", "県大会 決勝", "全国大会 1回戦", "全国大会 準決勝", "全国大会 決勝"];
+const ROUNDS_CLUB = ["予選 1回戦", "予選 決勝", "地域大会 1回戦", "地域大会 準決勝", "地域大会 決勝", "全国大会 1回戦", "全国大会 準決勝", "全国大会 決勝"]; // ユースと大学
+let ROUNDS = null;
+const ROUNDS_SCHOOL = ["地区予選 1回戦", "地区予選 決勝", "県大会 1回戦", "県大会 準決勝", "県大会 決勝", "全国大会 1回戦", "全国大会 準決勝", "全国大会 決勝"];
 
 const LINES = {
   weak: ["集中していけ", "声を出せ", "いい顔してるな"],
@@ -816,8 +836,11 @@ const store = {
 let saved = store.load();
 let pos = "FW", life = null, shown = [], busy = false, cups = [], jackYears = [], playerName = "", lastRank = null;
 
-const stage = (y) => (y < 6 ? 0 : y < 9 ? 1 : 2);
-const yearText = (y) => ["小学", "中学", "高校"][stage(y)] + (y < 6 ? y + 1 : y < 9 ? y - 5 : y - 8) + "年";
+const stage = (y) => (y < 6 ? 0 : y < 9 ? 1 : y < 12 ? 2 : 3);
+const endYear = () => CORE.YEARS + (life.univ ? CORE.UNIV_YEARS : 0);
+const teamIdx = (y) => (stage(y) === 0 || stage(y) === 3 ? 0 : life.team); // 少年団と大学は1種類だけ
+const cohortNow = () => (life.univ ? CORE.UNIV_COHORT : CORE.COHORT);
+const yearText = (y) => ["小学", "中学", "高校", "大学"][stage(y)] + (y < 6 ? y + 1 : y < 9 ? y - 5 : y < 12 ? y - 8 : y - 11) + "年";
 const grade = (v) => (v >= 80 ? "S" : v >= 65 ? "A" : v >= 55 ? "B" : v >= 45 ? "C" : v >= 35 ? "D" : v >= 25 ? "E" : v >= 15 ? "F" : "G");
 const statNames = () => (life.pos === "GK" ? STAT_NAMES.GK : STAT_NAMES.field);
 const ROLE_NAMES = ["ベンチ外", "ベンチ", "スタメン", "エース"];
@@ -833,16 +856,18 @@ function buildReels() {
       <div class="meter"><i id="mt${i}"></i></div>`;
     return d;
   }));
-  $("steps").replaceChildren(...Array.from({ length: 12 }, () => document.createElement("i")));
+  buildSteps();
   $("leds").replaceChildren(...Array.from({ length: 16 }, (_, i) => { const e = document.createElement("i"); e.style.animationDelay = (-1.6 + i * 0.1).toFixed(2) + "s"; return e; }));
   $("coachFace").innerHTML = coachSVG("talk");
 }
+function buildSteps() { const n = endYear(); $("steps").style.setProperty("--n", n); $("steps").replaceChildren(...Array.from({ length: n }, () => document.createElement("i"))); }
 function paintStat(i, v) { $("sv" + i).textContent = v; $("gr" + i).textContent = grade(v); $("mt" + i).style.width = v + "%"; }
 function paintHeader() {
-  const y = Math.min(life.year, 11);
+  const y = Math.min(life.year, endYear() - 1);
+  $("rankK").textContent = life.univ ? `強豪大学の同い年 ${fmt(CORE.UNIV_COHORT)}人中` : "同い年 46,000人中";
   $("yearLabel").innerHTML = `<span class="u">U-${7 + y}</span>${yearText(y)}`;
-  const team = TEAMS[stage(y)][stage(y) === 0 ? 0 : life.team];
-  $("teamLabel").textContent = `${team}・${ROLE_NAMES[life.role]} ×${growthText(stage(y) === 0 ? 0 : life.team, life.role)}`;
+  const team = TEAMS[stage(y)][teamIdx(y)];
+  $("teamLabel").textContent = `${team}・${ROLE_NAMES[life.role]} ×${growthText(teamIdx(y), life.role)}`;
   [...$("steps").children].forEach((el, i) => { el.className = i < life.year ? (jackYears.includes(i) ? "jack" : "done") : i === life.year ? "now" : ""; });
   $("machine").classList.toggle("is-zone", life.zone);
   $("ticker").textContent = life.zone ? `覚醒ゾーン中 次の1年は成長${CORE.P.ZONE}倍${life.chain > 1 ? `(${life.chain}連中)` : ""}` : "緑以上の目が3つで覚醒";
@@ -867,7 +892,7 @@ function startLife(restore) {
   // 前の版から引き継いだ途中の人生には立場が無いので、いまの総合から決め直す
   if (!(life.role >= 0)) { life.offer = 0; life.pending = false; life.role = CORE.roleOf(CORE.ovr(life), life.year, life.team || 0); }
   buildReels(); paintAll();
-  $("delta").textContent = ""; $("live").textContent = `${playerName}、${yearText(Math.min(life.year, 11))}だ。蹴って1年を回せ。`;
+  $("delta").textContent = ""; $("live").textContent = `${playerName}、${yearText(Math.min(life.year, endYear() - 1))}だ。蹴って1年を回せ。`;
   setLamps(0); busy = false; $("btnKick").disabled = false;
   show("scPlay");
 }
@@ -980,10 +1005,10 @@ function backToPlay() { show("scPlay"); paintHeader(); busy = false; $("btnKick"
 function showScout() {
   const next = life.year === 6 ? 1 : 2, offer = life.offer, x = CORE.ovr(life);
   $("scoutEyebrow").textContent = next === 1 ? "小学校を卒業" : "中学校を卒業";
-  $("scoutTitle").textContent = offer === 2 ? "強豪からスカウトが来た!" : offer === 1 ? "スカウトから声がかかった" : "スカウトは来なかった";
+  $("scoutTitle").textContent = offer === 3 ? "Jクラブからスカウトが来た!" : offer === 2 ? "強豪からスカウトが来た!" : offer === 1 ? "スカウトから声がかかった" : "スカウトは来なかった";
   $("scoutFace").innerHTML = offer ? scoutSVG() : coachSVG("talk"); $("scoutWho").textContent = offer ? "スカウト" : "監督";
-  $("scoutSay").textContent = offer === 2 ? "君のプレーをずっと見ていた。うちで全国を獲ろう。" : offer === 1 ? "うちで一緒にやらないか。君なら伸びる。" : "声はかからなかった。だが、ここからだ。地元で力をつけろ。";
-  const flavor = ["試合に出やすい。出れば伸びる。大会は勝ちにくい。", "練習の質が上がる。競争もある。", "環境は最高で大会も勝ちやすい。ただしスタメンの壁が高い。"];
+  $("scoutSay").textContent = offer === 3 ? "うちの下部組織に来てほしい。トップチームまでの道を用意する。" : offer === 2 ? "君のプレーをずっと見ていた。うちで全国を獲ろう。" : offer === 1 ? "うちで一緒にやらないか。君なら伸びる。" : "声はかからなかった。だが、ここからだ。地元で力をつけろ。";
+  const flavor = ["試合に出やすい。出れば伸びる。大会は勝ちにくい。", "練習の質が上がる。競争もある。", "環境は最高で大会も勝ちやすい。ただしスタメンの壁が高い。", "プロにいちばん近い場所。高3でトップ昇格の道がある。壁はいちばん高い。"];
   const list = [];
   for (let t = offer; t >= 0; t--) {
     const name = TEAMS[next][t], role = CORE.roleOf(x, life.year, t), b = document.createElement("button");
@@ -997,7 +1022,32 @@ function showScout() {
   }
   $("offers").replaceChildren(...list);
   show("scScout");
-  if (offer === 2) { Snd.cutin("rb"); flash("rb"); buzz([40, 40, 120]); } else if (offer === 1) Snd.cutin("red"); else Snd.yearEnd(false);
+  if (offer === 3) stampede();
+  if (offer >= 2) { Snd.cutin("rb"); flash("rb"); buzz([40, 40, 120]); } else if (offer === 1) Snd.cutin("red"); else Snd.yearEnd(false);
+}
+// 高3を終えたあと。プロに届かなかった上位には強豪大学から推薦が来て、大学編(4年)へ進む
+function afterFinal() {
+  if (life.univ) return void showResult();
+  const rank = CORE.rank(TABLE, 11, CORE.ovr(life));
+  life.hsRank = rank;
+  if (rank > CORE.proLine(life) && rank <= CORE.UNIV_LINE) return void showUnivOffer(rank);
+  showResult();
+}
+function showUnivOffer(rank) {
+  const role = CORE.roleOfU(CORE.ovr(life), CORE.YEARS);
+  $("scoutEyebrow").textContent = "高校を卒業"; $("scoutTitle").textContent = "強豪大学から推薦が来た!";
+  $("scoutFace").innerHTML = scoutSVG(); $("scoutWho").textContent = "大学のスカウト";
+  $("scoutSay").textContent = (life.team === 3 ? "トップ昇格は逃したが、" : "プロにはあと一歩届かなかったが、") + `君は同い年で${fmt(rank)}位だ。うちで4年、もう一度プロを目指さないか。`;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "offer o2"; b.id = "offerUniv";
+  b.innerHTML = `<b>強豪大学へ進む(大学編・4年)</b><span>伸びはゆるやかになる。4年後、強豪大学の同い年 ${fmt(CORE.UNIV_COHORT)}人のうち上位${CORE.PRO_UNIV}人がJクラブに入る。</span><span class="eff">入ってすぐは${ROLE_NAMES[role]}・成長×${growthText(0, role)}</span>`;
+  b.addEventListener("click", () => {
+    Snd.click(); Snd.kickoff(); CORE.enterUniv(life); life.path.push("強豪大学"); lastRank = null;
+    buildSteps(); paintAll(); $("delta").textContent = ""; setLamps(0); backToPlay();
+    coachSay(`大学へようこそ。ここからの4年が勝負だ。まずは${ROLE_NAMES[life.role]}からだ。`, "talk");
+  });
+  $("offers").replaceChildren(b);
+  show("scScout"); Snd.cutin("red"); buzz(40);
 }
 // 立場が変わったら監督が告げる
 async function roleChange(from, to) {
@@ -1018,7 +1068,7 @@ function stopOrder(growth) {
 }
 
 async function kick() {
-  if (busy || !life || life.year >= CORE.YEARS) return;
+  if (busy || !life || life.year >= endYear()) return;
   busy = true; $("btnKick").disabled = true; Snd.init();
   const beforeOvr = Math.round(CORE.ovr(life));
   const res = CORE.spin(life, Math.random); // 結果は蹴った瞬間に決まっている
@@ -1076,7 +1126,7 @@ async function kick() {
   await Promise.all(jobs);
   shown = life.stats.slice();
   $("delta").textContent = "+" + (afterOvr - beforeOvr);
-  const rank = CORE.rank(TABLE, res.year, res.after), prev = lastRank;
+  const rank = CORE.rank(TABLE, res.year, res.after, cohortNow()), prev = lastRank;
   lastRank = rank;
   $("rank").textContent = fmt(rank);
   if (!hit) Snd.yearEnd(prev !== null && rank < prev);
@@ -1095,27 +1145,28 @@ async function kick() {
 }
 
 async function runCup(cup, rank) {
-  const tier = life.year === 6 ? 0 : life.team, playing = life.role >= 2;
-  $("cupEyebrow").textContent = `${cup.eyebrow}・${TEAMS[stage(life.year - 1)][tier]}・${ROLE_NAMES[life.role]}`; $("cupTitle").textContent = cup.title;
+  ROUNDS = life.univ || (life.year > 6 && life.team === 3) ? ROUNDS_CLUB : ROUNDS_SCHOOL;
+  const tier = life.univ ? 1 : life.year === 6 ? 0 : life.team, playing = life.role >= 2;
+  $("cupEyebrow").textContent = `${cup.eyebrow}・${TEAMS[stage(life.year - 1)][teamIdx(life.year - 1)]}・${ROLE_NAMES[life.role]}`; $("cupTitle").textContent = cup.at === 12 && life.team === 3 ? "ユース最後のクラブユース選手権" : cup.title;
   $("cupRes").textContent = ""; $("cupRes").className = "cup-res"; $("cupLine").textContent = ""; $("btnCupNext").hidden = true;
   $("rounds").replaceChildren(...ROUNDS.map((r) => { const li = document.createElement("li"); li.innerHTML = `<span>${r}</span><span></span>`; return li; }));
   $("cupFace").innerHTML = coachSVG("shout"); $("cupCoach").textContent = pickLine(LINES.cupBefore);
-  if (life.year === 12 && playing && rank <= 400) { $("cupCoach").textContent = "Jクラブのスカウトが視察に来ている。見せてやれ。"; setTimeout(() => Snd.chance(), 500); }
+  if (((life.year === 12 && rank <= 400) || (life.year === 16 && rank <= 250)) && playing) { $("cupCoach").textContent = "Jクラブのスカウトが視察に来ている。見せてやれ。"; setTimeout(() => Snd.chance(), 500); }
   else if (!playing) $("cupCoach").textContent = life.role === 1 ? "ベンチも戦力だ。いつでも行けるようにしておけ。" : "スタンドから声を出せ。それもチームの力だ。";
   show("scCup"); Snd.kickoff();
   await wait(900);
-  const pct = 1 - rank / CORE.COHORT;
+  const pct = 1 - rank / cohortNow();
   let wins = 0;
   for (let k = 0; k < ROUNDS.length; k++) {
     // チームの格で勝ちやすさが決まり、試合に出ていれば自分の力も上乗せされる
-    const p = Math.max(0.06, Math.min(0.94, [0.4, 0.55, 0.7][tier] + (playing ? (pct - 0.5) * 0.4 : 0) - 0.035 * k));
+    const p = Math.max(0.06, Math.min(0.94, [0.4, 0.55, 0.7, 0.78][tier] + (playing ? (pct - 0.5) * 0.4 : 0) - 0.035 * k));
     const li = $("rounds").children[k];
     if (Math.random() < p) { wins++; li.className = "is-win"; li.lastChild.textContent = "勝ち"; Snd.cupWin(k); buzz(15); await wait(560); }
     else { li.className = "is-lose"; li.lastChild.textContent = "敗退"; Snd.fulltime(); break; }
   }
   const champ = wins === ROUNDS.length;
   const games = Math.min(ROUNDS.length, wins + 1);
-  const text = champ ? "全国優勝" : wins === 0 ? "地区予選 1回戦で敗退" : `${ROUNDS[wins]}で敗退`;
+  const text = champ ? "全国優勝" : wins === 0 ? `${ROUNDS[0]}で敗退` : `${ROUNDS[wins]}で敗退`;
   if (champ) { await wait(300); Snd.champion(); flash("rb"); $("cupRes").className = "cup-res champ"; }
   $("cupRes").textContent = text;
   $("cupFace").innerHTML = coachSVG(champ || wins >= 5 ? "smile" : "talk"); $("cupCoach").textContent = pickLine(champ ? LINES.champ : wins >= 5 ? LINES.national : LINES.cupLose);
@@ -1123,24 +1174,29 @@ async function runCup(cup, rank) {
   const a = Math.round(games * (key / 70) * (0.5 + Math.random())), b = Math.round(games * 0.3 * (0.4 + Math.random()));
   $("cupLine").textContent = life.role === 0 ? "メンバー外。スタンドから声を出し続けた。" : life.role === 1 ? `ベンチから途中出場 ${1 + Math.floor(Math.random() * games)}試合` : `${games}試合 ` + (life.pos === "GK" ? `${a}セーブ 無失点${Math.min(games, b)}試合` : life.pos === "DF" ? `${a}回のボール奪取 ${Math.min(b, 2)}得点` : `${Math.min(a, games * 3)}得点 ${b}アシスト`);
   cups.push(`${cup.title}: ${text}`);
-  $("btnCupNext").textContent = life.year >= CORE.YEARS ? "進路を見る" : "次へ"; $("btnCupNext").hidden = false; $("btnCupNext").focus();
+  $("btnCupNext").textContent = life.year >= endYear() ? "進路を見る" : "次へ"; $("btnCupNext").hidden = false; $("btnCupNext").focus();
 }
 
+// [見出し, 説明, プロか, カードの格]
 function pathOf(rank) {
-  if (rank <= 1) return ["世界のトップへ", "Jクラブで1年目から活躍し、欧州の強豪クラブへ。日本代表のエースとしてワールドカップに立つ。同い年の頂点。", true];
-  if (rank <= CORE.ABROAD) return ["海外のサッカー選手", "高卒でJクラブに入り、数年後に海を渡って欧州のクラブへ。同い年で3人だけの道。", true];
-  if (rank <= CORE.PRO_HS) return ["プロサッカー選手", "高卒でJクラブに加入が内定。同い年で17人だけの道。", true];
-  if (rank <= CORE.PRO_HS + CORE.PRO_UNIV) return ["4年後、プロへ", "強豪大学に進み、4年後にJクラブ加入が内定する。", true];
-  if (rank <= 1500) return ["大学サッカーの強豪へ", "推薦で強豪大学へ。プロへの道はまだ細く続いている。", false];
-  if (rank <= 9000) return ["大学でも蹴り続ける", "大学のサッカー部で、もう4年ボールを追う。", false];
-  if (rank <= 25000) return ["高校でやり切った", "選手権を最後に引退。社会人リーグで週末に蹴り続ける。", false];
-  return ["12年、蹴り続けた", "高校で引退。週末のフットサルがいちばんの楽しみになる。", false];
+  if (life.univ) {
+    if (rank <= 3) return ["大卒No.1ルーキー", "複数のJクラブが争奪戦。大卒1年目から開幕スタメンをつかむ。", true, 4];
+    if (rank <= CORE.PRO_UNIV) return ["大卒でプロサッカー選手", `大学4年でJクラブに加入が内定。遠回りは無駄じゃなかった。同い年で約${CORE.PRO_UNIV}人の道。`, true, 3];
+    if (rank <= 400) return ["社会人の強豪チームへ", "プロには届かなかった。働きながら、社会人リーグの上を目指す。", false, 2];
+    return ["大学でやり切った", "4年間ボールを追い切って就職。週末は社会人リーグで蹴り続ける。", false, 1];
+  }
+  if (rank <= 1) return ["世界のトップへ", "Jクラブで1年目から活躍し、欧州の強豪クラブへ。日本代表のエースとしてワールドカップに立つ。同い年の頂点。", true, 5];
+  if (rank <= CORE.ABROAD) return ["海外のサッカー選手", "高卒でJクラブに入り、数年後に海を渡って欧州のクラブへ。同い年で3人だけの道。", true, 5];
+  if (rank <= CORE.proLine(life)) return life.team === 3 ? ["トップチーム昇格", `Jクラブのユースからトップチームへ昇格。同い年で${CORE.PRO_YOUTH}人の道。`, true, 4] : ["プロサッカー選手", `高校サッカー部から高卒でJクラブに加入が内定。同い年で${CORE.PRO_HS}人だけの道。`, true, 4];
+  if (rank <= 9000) return ["大学でも蹴り続ける", "大学のサッカー部で、もう4年ボールを追う。", false, 1];
+  if (rank <= 25000) return ["高校でやり切った", "選手権を最後に引退。社会人リーグで週末に蹴り続ける。", false, 0];
+  return ["12年、蹴り続けた", "高校で引退。週末のフットサルがいちばんの楽しみになる。", false, 0];
 }
 async function showResult() {
-  const x = CORE.ovr(life), rank = CORE.rank(TABLE, 11, x), [head, path, pro] = pathOf(rank);
+  const x = CORE.ovr(life), rank = life.univ ? CORE.rank(TABLE, 15, x, CORE.UNIV_COHORT) : CORE.rank(TABLE, 11, x), [head, path, pro, rar] = pathOf(rank);
+  $("resRankK").textContent = life.univ ? `強豪大学の同い年 ${fmt(CORE.UNIV_COHORT)}人中` : "同い年 46,000人中";
   $("resEyebrow").textContent = `${saved.lives ?? 1}回目の人生`;
   $("resHead").textContent = "進路は…"; $("resRank").textContent = fmt(rank) + "位"; $("resPath").textContent = path;
-  const rar = rank <= CORE.ABROAD ? 5 : rank <= CORE.PRO_HS ? 4 : rank <= CORE.PRO_HS + CORE.PRO_UNIV ? 3 : rank <= 1500 ? 2 : rank <= 9000 ? 1 : 0;
   const ace = life.role === 3 && life.pos !== "GK" && life.pos !== "DF";
   const num = ace ? 10 : { FW: [9, 11, 18], MF: [8, 7, 6, 14], DF: [4, 5, 3, 2], GK: [1] }[life.pos][playerName.length % { FW: 3, MF: 4, DF: 4, GK: 1 }[life.pos]];
   $("pcard").className = "pcard r" + rar;
@@ -1152,14 +1208,15 @@ async function showResult() {
   $("resBars").innerHTML = life.stats.map((v, i) => `<div class="row"><span>${names[i]}</span><div class="meter"><i style="width:${v}%"></i></div><span class="num">${v}</span></div>`).join("");
   $("resHist").innerHTML = life.hist.map((v, i) => `<i class="${jackYears.includes(i) ? "jack" : ""}" style="height:${Math.max(4, v)}%"></i>`).join("");
   $("resCups").innerHTML = [`進路: ${["地元の少年団", ...life.path].join(" → ")}・最後は${ROLE_NAMES[life.role]}`, ...cups].map((c) => `<li>${c}</li>`).join("");
-  if (!saved.best || rank < saved.best.rank) { saved.best = { rank, ovr: Math.round(x), name: playerName }; store.save(saved); }
+  const bestRank = life.univ ? life.hsRank ?? 1500 : rank; // 自己ベストは高3の順位で比べる
+  if (!saved.best || bestRank < saved.best.rank) { saved.best = { rank: bestRank, ovr: Math.round(x), name: playerName }; store.save(saved); }
   $("resCard").hidden = true; $("btnAgain").hidden = true;
   show("scResult");
   Snd.drumroll(1.3); await wait(1300);
   $("resHead").textContent = head; $("resCard").hidden = false; $("btnAgain").hidden = false;
   if (!reduced) { $("pcard").classList.add("in"); }
   if (rar === 5) { Snd.jackpot(4); flash("rb"); stampede(); rainOn($("pcard")); buzz([80, 40, 80, 40, 300]); }
-  else if (pro) { Snd.jackpot(3); flash("rb"); } else { Snd.reveal(rank <= 9000); if (rar >= 1) { Snd.kyuin(0.1, 0.7); flash("wh"); } }
+  else if (pro) { Snd.jackpot(3); flash("rb"); } else { Snd.reveal(rar >= 1); if (rar >= 1) { Snd.kyuin(0.1, 0.7); flash("wh"); } }
   life.done = true;
 }
 
@@ -1177,7 +1234,7 @@ $("btnStart").addEventListener("click", () => { Snd.init(); Snd.kickoff(); start
 $("btnKick").addEventListener("click", kick);
 $("btnCupNext").addEventListener("click", () => {
   Snd.click();
-  if (life.year >= CORE.YEARS) return void showResult();
+  if (life.year >= endYear()) return void afterFinal();
   if (life.pending) {
     if (life.offer > 0) return void showScout();
     // 声がかからなかったら選ぶものが無いので、そのまま地元へ進む
@@ -1198,7 +1255,7 @@ $("btnSnd").addEventListener("click", () => {
 // 開いたまま更新が届いても、途中の人生を続けられるようにする
 function boot(data) {
   paintTitle();
-  if (data && data.life && !data.life.done && data.life.year < CORE.YEARS && !CUPS.some((c) => c.at === data.life.year && data.cups.length < CUPS.indexOf(c) + 1)) { startLife(data); if (life.pending) showScout(); }
+  if (data && data.life && !data.life.done && data.life.year < CORE.YEARS + (data.life.univ ? CORE.UNIV_YEARS : 0) && !CUPS.some((c) => c.at === data.life.year && data.cups.length < CUPS.indexOf(c) + 1)) { startLife(data); if (life.pending) showScout(); }
 }
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => (life && !busy ? { life, cups, jackYears, playerName, lastRank } : {}));
