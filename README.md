@@ -3,7 +3,7 @@
 小学1年から高校3年までの12年を1年ずつ「蹴って」回し、同い年の高校サッカー部員 46,000人の中の順位と進路が決まる。
 遊びの流れは https://yakyu-slot.pages.dev/ (野球人生スロット)を参考にした。文章・絵・抽選・音は自作。
 
-- 公開先: (まだ。公開すると https://before-ai.github.io/soccer-slot/ )
+- 公開先: https://before-ai.github.io/soccer-slot/ (GitHub Pages、main の docs/ を配信。push すると1〜2分で反映)
 - 手元で見る: `.claude/launch.json` の `soccer-slot`(ポート 8820)
 
 ## ファイル
