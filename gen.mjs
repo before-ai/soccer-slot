@@ -10,6 +10,7 @@ const N = Number(process.argv[2] ?? 2000000);
 const POS = ["FW", "MF", "DF", "GK"];
 
 const counts = Array.from({ length: CORE.YEARS }, () => new Float64Array(101));
+const offers = [[0, 0, 0], [0, 0, 0]], roles = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
 let spins = 0, jack = 0, zoneSpins = 0, zoneJack = 0, livesWithJack = 0, maxChainSum = 0;
 const finals = new Float32Array(N);
 for (let n = 0; n < N; n++) {
@@ -19,6 +20,9 @@ for (let n = 0; n < N; n++) {
     spins++; if (r.jackpot) jack++;
     if (r.wasZone) { zoneSpins++; if (r.jackpot) zoneJack++; }
     counts[y][Math.min(99, Math.floor(r.after))]++;
+    // 進路: 7割は声がかかった中でいちばん上へ、3割はそれ以下からばらばらに選ぶものとする
+    if (life.pending) { offers[y === 5 ? 0 : 1][life.offer]++; CORE.chooseTeam(life, Math.random() < 0.7 ? life.offer : Math.floor(Math.random() * (life.offer + 1))); }
+    roles[life.team][life.role]++;
   }
   if (life.jackpots) livesWithJack++;
   maxChainSum += life.maxChain;
@@ -37,6 +41,10 @@ finals.sort();
 const q = (p) => finals[Math.min(N - 1, Math.floor(p * N))].toFixed(1);
 console.log(`回数 ${N}`);
 console.log(`高3の総合: 中央 ${q(0.5)} / 上位25% ${q(0.75)} / 上位5% ${q(0.95)} / 上位1% ${q(0.99)} / 大学経由プロ線 ${q(1 - (CORE.PRO_HS + CORE.PRO_UNIV) / CORE.COHORT)} / 高卒プロ線 ${q(1 - CORE.PRO_HS / CORE.COHORT)} / 最高 ${finals[N - 1].toFixed(1)}`);
+const med = table.map((row) => { const k = row.findIndex((v) => v < 0.5); return +(k - 1 + (row[k - 1] - 0.5) / (row[k - 1] - row[k])).toFixed(1); });
+console.log("各学年の中央(REF の候補): " + JSON.stringify(med));
+console.log("スカウト(小6/中3)  声なし・中堅・強豪: " + offers.map((o) => o.map((v) => (v / N * 100).toFixed(1) + "%").join(" ")).join(" / "));
+console.log("立場の割合 [ベンチ外 ベンチ スタメン エース]: " + roles.map((r, i) => ["ふつう", "中堅", "強豪"][i] + " " + r.map((v) => (v / r.reduce((a, b) => a + b, 0) * 100).toFixed(0) + "%").join(" ")).join(" / "));
 for (const y of [5, 8]) {
   const row = table[y];
   const at = (p) => row.findIndex((v) => v < p);
