@@ -859,6 +859,8 @@ function startLife(restore) {
     saved.lives = (saved.lives ?? 0) + 1; store.save(saved);
   }
   life.path = life.path || [];
+  // 前の版から引き継いだ途中の人生には立場が無いので、いまの総合から決め直す
+  if (!(life.role >= 0)) { life.offer = 0; life.pending = false; life.role = CORE.roleOf(CORE.ovr(life), life.year, life.team || 0); }
   buildReels(); paintAll();
   $("delta").textContent = ""; $("live").textContent = `${playerName}、${yearText(Math.min(life.year, 11))}だ。蹴って1年を回せ。`;
   setLamps(0); busy = false; $("btnKick").disabled = false;
